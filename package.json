@@ -1,6 +1,6 @@
 {
 	"name": "income-tax-sg",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "Calculate individual income tax for Singapore tax residents",
 	"type": "module",
 	"main": "dist/index.js",
