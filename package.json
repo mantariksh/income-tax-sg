@@ -20,7 +20,8 @@
 		"typecheck": "tsc --noEmit",
 		"lint": "biome check .",
 		"format": "biome check --write .",
-		"cli": "tsx cli.ts"
+		"cli": "tsx cli.ts",
+		"prepublishOnly": "pnpm lint && pnpm build && pnpm test"
 	},
 	"keywords": [
 		"singapore",
@@ -28,6 +29,10 @@
 		"income-tax",
 		"iras"
 	],
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/mantariksh/income-tax-sg.git"
+	},
 	"author": "",
 	"license": "ISC",
 	"packageManager": "pnpm@10.14.0",
