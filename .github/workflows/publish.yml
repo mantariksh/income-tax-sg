@@ -1,0 +1,39 @@
+name: Publish
+
+on:
+  push:
+    branches: [production]
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm build
+      - run: pnpm test
+
+      - name: Check version is bumped
+        run: |
+          LOCAL_VERSION=$(node -p "require('./package.json').version")
+          PACKAGE_NAME=$(node -p "require('./package.json').name")
+          REGISTRY_VERSION=$(npm view "$PACKAGE_NAME" version 2>/dev/null || echo "0.0.0")
+          echo "Local version:    $LOCAL_VERSION"
+          echo "Registry version: $REGISTRY_VERSION"
+          if [ "$LOCAL_VERSION" = "$REGISTRY_VERSION" ]; then
+            echo "::error::Version $LOCAL_VERSION is already published. Bump the version in package.json before publishing."
+            exit 1
+          fi
+
+      - run: npm publish --provenance

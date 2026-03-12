@@ -1,0 +1,43 @@
+{
+	"name": "income-tax-sg",
+	"version": "0.1.0",
+	"description": "Calculate individual income tax for Singapore tax residents",
+	"type": "module",
+	"main": "dist/index.js",
+	"types": "dist/index.d.ts",
+	"exports": {
+		".": {
+			"import": "./dist/index.js",
+			"types": "./dist/index.d.ts"
+		}
+	},
+	"files": [
+		"dist"
+	],
+	"scripts": {
+		"build": "tsup src/index.ts --format esm --dts",
+		"test": "vitest run",
+		"typecheck": "tsc --noEmit",
+		"lint": "biome check .",
+		"format": "biome check --write .",
+		"cli": "tsx cli.ts"
+	},
+	"keywords": [
+		"singapore",
+		"tax",
+		"income-tax",
+		"iras"
+	],
+	"author": "",
+	"license": "ISC",
+	"packageManager": "pnpm@10.14.0",
+	"devDependencies": {
+		"@biomejs/biome": "^2.4.6",
+		"@inquirer/prompts": "^8.3.0",
+		"@types/node": "^25.4.0",
+		"tsup": "^8.5.1",
+		"tsx": "^4.21.0",
+		"typescript": "^5.9.3",
+		"vitest": "^4.0.18"
+	}
+}
