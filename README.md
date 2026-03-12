@@ -4,7 +4,7 @@ Calculate individual income tax for Singapore tax residents.
 
 ## Installation
 
-```
+```sh
 npm install income-tax-sg
 ```
 
@@ -12,7 +12,7 @@ npm install income-tax-sg
 
 ### Calculate tax from chargeable income
 
-```ts
+```javascript
 import { calculateTaxFromChargeableIncome } from "income-tax-sg";
 
 const tax = calculateTaxFromChargeableIncome(120_000);
@@ -21,7 +21,7 @@ const tax = calculateTaxFromChargeableIncome(120_000);
 
 ### Calculate tax from income breakdown
 
-```ts
+```javascript
 import { calculateTax } from "income-tax-sg";
 
 const result = calculateTax({
@@ -77,7 +77,7 @@ All fields in the params object are optional and default to 0. Several fields ar
 
 Both functions accept an optional assessment year parameter (default: `2026`). Must be an integer >= 2026.
 
-```ts
+```javascript
 calculateTaxFromChargeableIncome(120_000, 2026);
 calculateTax({ employmentIncome: 120_000 }, 2026);
 ```
